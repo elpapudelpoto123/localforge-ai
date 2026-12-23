@@ -4,7 +4,6 @@ import json
 import math
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -51,7 +50,7 @@ def data_rows(tok, job):
     return rows
 
 
-def batches(rows, size, pad, device, torch):
+def batches(rows, pad, device, torch):
     width = max(len(x) for x, _ in rows)
     inputs, targets, masks = [], [], []
     for x, y in rows:
@@ -139,7 +138,7 @@ def train(folder, job):
                 checkpoint(folder, step, model, opt, sched, loss, torch)
                 return dict(status="paused" if action == "pause" else "cancelled", loss=loss, steps=step)
         start = (step % per_epoch) * size
-        data = batches(rows[start:start + size], size, tok.pad_token_id or tok.eos_token_id or 0,
+        data = batches(rows[start:start + size], tok.pad_token_id or tok.eos_token_id or 0,
                        device, torch)
         opt.zero_grad(set_to_none=True)
         error = model(**data).loss
