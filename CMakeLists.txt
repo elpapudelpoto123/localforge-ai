@@ -63,7 +63,7 @@ if(WIN32 OR IOS)
         XCODE_ATTRIBUTE_PRODUCT_BUNDLE_IDENTIFIER "dev.localforge.chat"
         XCODE_ATTRIBUTE_TARGETED_DEVICE_FAMILY "1,2"
         XCODE_ATTRIBUTE_CODE_SIGNING_ALLOWED "NO")
-    target_link_libraries(LocalForge PRIVATE engine "-framework UIKit" "-framework Foundation" "-framework WebKit"
+    target_link_libraries(LocalForge PRIVATE engine "-framework UIKit" "-framework CoreGraphics" "-framework Foundation" "-framework WebKit"
       "-framework UniformTypeIdentifiers" "-framework Accelerate" "-framework Metal" "-framework MetalKit")
   endif()
 endif()
