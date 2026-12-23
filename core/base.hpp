@@ -95,5 +95,6 @@ struct Host {
     std::function<uint64_t()> available;
     std::function<void(S,Path)> download;
     std::function<J(const J&,Path,std::atomic<int>&,Emit)> train;
+    Path documents;
 };
 }

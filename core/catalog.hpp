@@ -54,7 +54,7 @@ struct Catalog {
     }
     void setDir(S v) {
         auto p=fs::u8path(host.mobile?slug(v):v);
-        if(!p.is_absolute()) p=host.home/p;
+        if(!p.is_absolute()) p=(host.documents.empty()?host.home:host.documents)/p;
         fs::create_directories(p);
         require(fs::is_directory(p)&&!fs::is_symlink(p),"Carpeta no válida");
         dir=p; db["folder"]=v;
